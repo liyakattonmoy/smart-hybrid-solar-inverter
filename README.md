@@ -2,15 +2,15 @@
 
 An ESP32-monitored solar inverter that keeps a load running when the grid fails. A small solar panel charges a 12 V battery, an EGS002-driven H-bridge turns that into 50 Hz AC, and an ESP32 decides whether the load runs from the grid or the inverter. You can watch and control all of it from a phone.
 
-Built as a four-person group project for EEE 299 at North South University, Dhaka, Fall 2026.
+Designed, built and programmed by Liyakat Tonmoy for the EEE 299 group project at North South University, Dhaka, Fall 2026.
 
 ![Breadboard prototype](images/prototype.jpg)
 
 > **Status:** working breadboard prototype. The power stage is designed for 220 V, but on the breadboard the output stays under about 50 V. Reaching full voltage needs a soldered PCB.
 
-## Why we built it
+## Why I built it
 
-Load shedding cuts the power with no warning. A basic backup inverter takes over, but it doesn't show you what it is doing. We wanted one unit that:
+Load shedding cuts the power with no warning. A basic backup inverter takes over, but it doesn't show you what it is doing. I wanted one unit that:
 
 - switches the load by itself when the grid drops or sags
 - charges from the sun
@@ -30,9 +30,29 @@ The panel gives about 4 to 6 V, too low to charge a 12 V pack. An XL6009 boost c
 
 ### 2. Battery to AC
 
-The EGS002 board compares a 50 Hz sine with a 23.4 kHz carrier. This makes pulses that are wide at the peaks of the sine and narrow near zero (SPWM).
+A battery gives steady DC, but a bulb or fan expects AC that swings positive and negative 50 times a second. The inverter gets there by switching the battery on and off very quickly, in a pattern that averages out to a sine wave.
 
-Those pulses drive four MOSFETs in an H-bridge. Q1 and Q4 conduct for the positive half-cycle, Q2 and Q3 for the negative half. The transformer steps the voltage up, and its inductance and the film capacitor smooth the pulses into a sine wave.
+![Animation of the EGS002 chopping 12 V DC into a sine wave](images/spwm-chopping.svg)
+
+**The MOSFET as a switch.** A MOSFET has three pins: gate, drain and source. With no voltage on the gate, no current flows from drain to source. Put about 10 to 12 V between gate and source and a conducting channel forms, so it acts like a closed switch with very little resistance. No part moves, so it can switch thousands of times a second. It stays fully on or fully off as much as possible, because a half-on MOSFET wastes power as heat.
+
+**Four switches make AC.** The H-bridge puts the transformer between two pairs of MOSFETs:
+
+| MOSFETs on | What the transformer sees |
+|---|---|
+| Q1 and Q4 | +12 V, current flows left to right |
+| Q2 and Q3 | -12 V, current flows right to left |
+| Q3 and Q4, or Q1 and Q2 | 0 V, current coasts around the loop |
+
+Swapping between the diagonal pairs is what turns DC into AC.
+
+**The chopping (SPWM).** The EG8010 chip on the EGS002 compares a 50 Hz sine with a 23.4 kHz triangle. While the sine is taller, the battery is connected. While it is shorter, the bridge gives 0 V. So the pulses are wide at the peak of the sine and narrow near zero. One side of the bridge does the fast chopping and the other side changes over at 50 Hz.
+
+**Dead time.** Q1 and Q3 must never be on together, and neither must Q2 and Q4, because that would short the battery. The EGS002 leaves a brief gap where both are off before it swaps them.
+
+**Driving the top MOSFETs.** When Q1 turns on, its source rises to 12 V, so its gate has to go about 12 V higher than that. The driver chips on the EGS002 do this with a small bootstrap capacitor that recharges each time the lower MOSFET is on.
+
+**Smoothing.** The transformer steps the voltage up. Its inductance and the film capacitor can't follow 23.4 kHz pulses, so only the slow 50 Hz average gets through, and that average is the sine wave.
 
 The EGS002 does this on its own. The ESP32 monitors the inverter but does not generate the PWM.
 
