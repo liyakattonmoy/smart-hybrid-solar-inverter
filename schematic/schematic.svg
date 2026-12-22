@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" width="1600" height="1130"><style>text{font-family:Helvetica,Arial,sans-serif;fill:#1b3a2d}.h{font-size:26px;font-weight:700}.z{font-size:18px;font-weight:700;fill:#a8480c}.n{font-size:15px;font-weight:700}.s{font-size:13px}.p{font-size:12px}.t{font-size:14px}.warn{font-size:14px;font-weight:700;fill:#b3261e}.w{fill:none;stroke:#1b3a2d;stroke-width:2}.b{fill:#fff;stroke:#1b3a2d;stroke-width:2}.o{fill:#fff;stroke:#1b3a2d;stroke-width:2}.net{fill:#d6efe0;stroke:#2f7d57}.nt{font-size:12px;font-weight:700}</style><rect width="1600" height="1130" fill="#fbfcf9"/><text x="40" y="48" class="h" text-anchor="start">Smart Hybrid Solar Inverter: system schematic</text>
+<text x="40" y="74" class="s" text-anchor="start">EEE 299, North South University. Module-level wiring. Green tags with the same name are connected.</text>
+<text x="40" y="118" class="z" text-anchor="start">1. Solar charging and supply</text>
+<rect x="40" y="150" width="110" height="60" class="b"/>
+<text x="95.0" y="176.0" class="n" text-anchor="middle">Solar panel</text>
+<text x="95.0" y="195.0" class="s" text-anchor="middle">~5 W, 4-6 V</text>
+<polyline class="w" points="150,165 200,165"/>
+<rect x="200" y="140" width="130" height="80" class="b"/>
+<text x="265.0" y="176.0" class="n" text-anchor="middle">INA226</text>
+<text x="265.0" y="195.0" class="s" text-anchor="middle">0.1 ohm shunt</text>
+<polyline class="w" points="330,165 380,165"/>
+<text x="204" y="160" class="p" text-anchor="start">IN+</text>
+<text x="326" y="160" class="p" text-anchor="end">IN-</text>
+<polyline class="w" points="265,220 265,236"/>
+<rect x="238" y="236" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="258.3" y="252" class="nt" text-anchor="middle">I2C</text>
+<rect x="380" y="140" width="130" height="80" class="b"/>
+<text x="445.0" y="176.0" class="n" text-anchor="middle">XL6009</text>
+<text x="445.0" y="195.0" class="s" text-anchor="middle">boost converter</text>
+<polyline class="w" points="510,165 560,165"/>
+<path d="M560 153v24l22-12z" fill="#1b3a2d"/>
+<polyline class="w" points="582,153 582,177"/>
+<polyline class="w" points="582,165 1000,165"/>
+<text x="571" y="144" class="p" text-anchor="middle">1N4007</text>
+<polyline class="w" points="95,210 95,222"/>
+<polyline class="w" points="95,212 95,222"/>
+<polyline class="w" points="83,222 107,222"/>
+<polyline class="w" points="87,227 103,227"/>
+<polyline class="w" points="91,232 99,232"/>
+<polyline class="w" points="445,220 445,230"/>
+<polyline class="w" points="433,230 457,230"/>
+<polyline class="w" points="437,235 453,235"/>
+<polyline class="w" points="441,240 449,240"/>
+<circle cx="660" cy="165" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="660,165 660,190"/>
+<polyline class="w" points="644,190 676,190"/>
+<polyline class="w" points="652,198 668,198"/>
+<polyline class="w" points="644,206 676,206"/>
+<polyline class="w" points="652,214 668,214"/>
+<polyline class="w" points="660,214 660,222"/>
+<polyline class="w" points="660,222 660,232"/>
+<polyline class="w" points="648,232 672,232"/>
+<polyline class="w" points="652,237 668,237"/>
+<polyline class="w" points="656,242 664,242"/>
+<text x="682" y="240" class="p" text-anchor="start">3S Li-ion pack</text>
+<text x="682" y="256" class="p" text-anchor="start">12 V, 4000 mAh</text>
+<circle cx="840" cy="165" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="840,165 840,190"/>
+<rect x="775" y="190" width="130" height="54" class="b"/>
+<text x="840.0" y="213.0" class="n" text-anchor="middle">Buck converter</text>
+<text x="840.0" y="232.0" class="s" text-anchor="middle">LM2596 / MP1584</text>
+<polyline class="w" points="905,217 940,217"/>
+<rect x="940" y="206" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="960.3" y="222" class="nt" text-anchor="middle">+5V</text>
+<polyline class="w" points="840,244 840,254"/>
+<polyline class="w" points="828,254 852,254"/>
+<polyline class="w" points="832,259 848,259"/>
+<polyline class="w" points="836,264 844,264"/>
+<rect x="1000" y="154" width="48.8" height="22" rx="4" class="net"/>
+<text x="1024.4" y="170" class="nt" text-anchor="middle">+12V</text>
+<text x="40" y="300" class="z" text-anchor="start">2. Inverter power stage</text>
+<rect x="60" y="360" width="170" height="230" class="b"/>
+<text x="145.0" y="480.0" class="n" text-anchor="middle"></text>
+<text x="128" y="440" class="n" text-anchor="middle">EGS002</text>
+<text x="128" y="460" class="s" text-anchor="middle">EG8010 SPWM</text>
+<text x="128" y="484" class="s" text-anchor="middle">50 Hz sine,</text>
+<text x="128" y="501" class="s" text-anchor="middle">23.4 kHz carrier</text>
+<polyline class="w" points="230,385 255,385"/>
+<rect x="255" y="374" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="275.3" y="390" class="nt" text-anchor="middle">1HO</text>
+<text x="224" y="389" class="p" text-anchor="end">1HO</text>
+<polyline class="w" points="230,440 255,440"/>
+<rect x="255" y="429" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="275.3" y="445" class="nt" text-anchor="middle">1LO</text>
+<text x="224" y="444" class="p" text-anchor="end">1LO</text>
+<polyline class="w" points="230,495 255,495"/>
+<rect x="255" y="484" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="275.3" y="500" class="nt" text-anchor="middle">2HO</text>
+<text x="224" y="499" class="p" text-anchor="end">2HO</text>
+<polyline class="w" points="230,550 255,550"/>
+<rect x="255" y="539" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="275.3" y="555" class="nt" text-anchor="middle">2LO</text>
+<text x="224" y="554" class="p" text-anchor="end">2LO</text>
+<polyline class="w" points="100,360 100,345"/>
+<rect x="72" y="323" width="48.8" height="22" rx="4" class="net"/>
+<text x="96.4" y="339" class="nt" text-anchor="middle">+12V</text>
+<polyline class="w" points="180,360 180,345"/>
+<rect x="158" y="323" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="178.3" y="339" class="nt" text-anchor="middle">+5V</text>
+<polyline class="w" points="145,590 145,600"/>
+<polyline class="w" points="133,600 157,600"/>
+<polyline class="w" points="137,605 153,605"/>
+<polyline class="w" points="141,610 149,610"/>
+<polyline class="w" points="460,350 640,350"/>
+<circle cx="550" cy="350" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="550,350 550,335"/>
+<rect x="522" y="313" width="48.8" height="22" rx="4" class="net"/>
+<text x="546.4" y="329" class="nt" text-anchor="middle">+12V</text>
+<polyline class="w" points="460,350 460,365"/>
+<polyline class="w" points="640,350 640,365"/>
+<polyline class="w" points="460,365 460,385 446,385"/>
+<polyline class="w" points="446,415 460,415 460,435"/>
+<polyline class="w" points="446,379 446,421"/>
+<polyline class="w" points="439,383 439,417"/>
+<polyline class="w" points="439,400 420,400"/>
+<polyline class="w" points="446,400 460,400 460,415"/>
+<path d="M447 400l8 -4v8z" fill="#1b3a2d"/>
+<rect x="379.4" y="389" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="399.7" y="405" class="nt" text-anchor="middle">1HO</text>
+<text x="470" y="405" class="n" text-anchor="start">Q1</text>
+<polyline class="w" points="640,365 640,385 626,385"/>
+<polyline class="w" points="626,415 640,415 640,435"/>
+<polyline class="w" points="626,379 626,421"/>
+<polyline class="w" points="619,383 619,417"/>
+<polyline class="w" points="619,400 600,400"/>
+<polyline class="w" points="626,400 640,400 640,415"/>
+<path d="M627 400l8 -4v8z" fill="#1b3a2d"/>
+<rect x="559.4" y="389" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="579.6999999999999" y="405" class="nt" text-anchor="middle">2HO</text>
+<text x="650" y="405" class="n" text-anchor="start">Q2</text>
+<polyline class="w" points="460,435 460,490"/>
+<polyline class="w" points="640,435 640,490"/>
+<polyline class="w" points="460,490 460,510 446,510"/>
+<polyline class="w" points="446,540 460,540 460,560"/>
+<polyline class="w" points="446,504 446,546"/>
+<polyline class="w" points="439,508 439,542"/>
+<polyline class="w" points="439,525 420,525"/>
+<polyline class="w" points="446,525 460,525 460,540"/>
+<path d="M447 525l8 -4v8z" fill="#1b3a2d"/>
+<rect x="379.4" y="514" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="399.7" y="530" class="nt" text-anchor="middle">1LO</text>
+<text x="470" y="530" class="n" text-anchor="start">Q3</text>
+<polyline class="w" points="640,490 640,510 626,510"/>
+<polyline class="w" points="626,540 640,540 640,560"/>
+<polyline class="w" points="626,504 626,546"/>
+<polyline class="w" points="619,508 619,542"/>
+<polyline class="w" points="619,525 600,525"/>
+<polyline class="w" points="626,525 640,525 640,540"/>
+<path d="M627 525l8 -4v8z" fill="#1b3a2d"/>
+<rect x="559.4" y="514" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="579.6999999999999" y="530" class="nt" text-anchor="middle">2LO</text>
+<text x="650" y="530" class="n" text-anchor="start">Q4</text>
+<polyline class="w" points="460,560 460,580 640,580 640,560"/>
+<polyline class="w" points="550,580 550,590"/>
+<polyline class="w" points="538,590 562,590"/>
+<polyline class="w" points="542,595 558,595"/>
+<polyline class="w" points="546,600 554,600"/>
+<circle cx="550" cy="580" r="4" fill="#1b3a2d"/>
+<circle cx="460" cy="450" r="4" fill="#1b3a2d"/>
+<circle cx="640" cy="475" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="460,450 720,450 720,420 760,420"/>
+<polyline class="w" points="640,475 720,475 720,520 760,520"/>
+<path class="w" fill="none" d="M760 420a12.5 12.5 0 0 1 0 25a12.5 12.5 0 0 1 0 25a12.5 12.5 0 0 1 0 25a12.5 12.5 0 0 1 0 25"/>
+<path class="w" fill="none" d="M812 420a12.5 12.5 0 0 0 0 25a12.5 12.5 0 0 0 0 25a12.5 12.5 0 0 0 0 25a12.5 12.5 0 0 0 0 25"/>
+<polyline class="w" points="783,420 783,520"/>
+<polyline class="w" points="789,420 789,520"/>
+<text x="786" y="404" class="n" text-anchor="middle">T1 step-up</text>
+<text x="786" y="548" class="s" text-anchor="middle">12 V to 220 V (design)</text>
+<polyline class="w" points="812,420 1060,420"/>
+<polyline class="w" points="812,520 1480,520"/>
+<circle cx="880" cy="420" r="4" fill="#1b3a2d"/>
+<circle cx="880" cy="520" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="880,420 880,462"/>
+<polyline class="w" points="866,462 894,462"/>
+<polyline class="w" points="866,472 894,472"/>
+<polyline class="w" points="880,472 880,520"/>
+<text x="900" y="472" class="p" text-anchor="start">C1 film</text>
+<circle cx="990" cy="420" r="4" fill="#1b3a2d"/>
+<circle cx="990" cy="520" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="990,420 990,444"/>
+<polyline class="w" points="990,496 990,520"/>
+<rect x="945" y="444" width="90" height="52" class="b"/>
+<text x="990.0" y="466.0" class="n" text-anchor="middle">ZMPT101B</text>
+<text x="990.0" y="485.0" class="s" text-anchor="middle">inverter V</text>
+<polyline class="w" points="1035,470 1050,470"/>
+<rect x="1050" y="459" width="57.0" height="22" rx="4" class="net"/>
+<text x="1078.5" y="475" class="nt" text-anchor="middle">V_INV</text>
+<rect x="1060" y="395" width="100" height="50" class="b"/>
+<text x="1110.0" y="416.0" class="n" text-anchor="middle">ACS712</text>
+<text x="1110.0" y="435.0" class="s" text-anchor="middle">inverter I</text>
+<polyline class="w" points="1110,395 1110,380"/>
+<rect x="1080" y="358" width="57.0" height="22" rx="4" class="net"/>
+<text x="1108.5" y="374" class="nt" text-anchor="middle">I_INV</text>
+<polyline class="w" points="1160,420 1230,420"/>
+<circle cx="1234" cy="420" r="4" class="o"/>
+<text x="1226" y="410" class="p" text-anchor="end">NC</text>
+<circle cx="1234" cy="460" r="4" class="o"/>
+<text x="1226" y="478" class="p" text-anchor="end">NO</text>
+<circle cx="1300" cy="440" r="4" class="o"/>
+<polyline class="w" points="1296,439 1238,422"/>
+<text x="1300" y="428" class="p" text-anchor="middle">COM</text>
+<rect x="1190" y="350" width="140" height="140" fill="none" stroke="#1b3a2d" stroke-dasharray="6 5"/>
+<text x="1260" y="342" class="n" text-anchor="middle">K1 relay module</text>
+<polyline class="w" points="1330,372 1350,372"/>
+<rect x="1350" y="361" width="57.0" height="22" rx="4" class="net"/>
+<text x="1378.5" y="377" class="nt" text-anchor="middle">RELAY</text>
+<polyline class="w" points="1304,440 1480,440 1480,455"/>
+<circle cx="1480" cy="480" r="25" class="o"/>
+<polyline class="w" points="1462,462 1498,498"/>
+<polyline class="w" points="1498,462 1462,498"/>
+<polyline class="w" points="1480,505 1480,520"/>
+<text x="1514" y="484" class="p" text-anchor="start">LED bulb</text>
+<text x="1514" y="499" class="p" text-anchor="start">(load)</text>
+<rect x="860" y="630" width="120" height="60" class="b"/>
+<text x="920.0" y="656.0" class="n" text-anchor="middle">Grid mains</text>
+<text x="920.0" y="675.0" class="s" text-anchor="middle">220 V, 50 Hz</text>
+<polyline class="w" points="980,645 1060,645"/>
+<rect x="1060" y="620" width="100" height="50" class="b"/>
+<text x="1110.0" y="641.0" class="n" text-anchor="middle">ACS712</text>
+<text x="1110.0" y="660.0" class="s" text-anchor="middle">grid I</text>
+<polyline class="w" points="1160,645 1180,645 1180,460 1230,460"/>
+<polyline class="w" points="1110,670 1110,690"/>
+<rect x="1078" y="690" width="65.19999999999999" height="22" rx="4" class="net"/>
+<text x="1110.6" y="706" class="nt" text-anchor="middle">I_GRID</text>
+<polyline class="w" points="980,675 1010,675 1010,520"/>
+<circle cx="1010" cy="520" r="4" fill="#1b3a2d"/>
+<text x="1020" y="570" class="p" text-anchor="start">N (shared return)</text>
+<circle cx="1180" cy="645" r="4" fill="#1b3a2d"/>
+<polyline class="w" points="1180,645 1240,645"/>
+<rect x="1240" y="620" width="110" height="50" class="b"/>
+<text x="1295.0" y="641.0" class="n" text-anchor="middle">ZMPT101B</text>
+<text x="1295.0" y="660.0" class="s" text-anchor="middle">grid V</text>
+<polyline class="w" points="1350,635 1375,635"/>
+<rect x="1375" y="624" width="65.19999999999999" height="22" rx="4" class="net"/>
+<text x="1407.6" y="640" class="nt" text-anchor="middle">V_GRID</text>
+<polyline class="w" points="1350,655 1452,655 1452,520"/>
+<circle cx="1452" cy="520" r="4" fill="#1b3a2d"/>
+<text x="40" y="740" class="z" text-anchor="start">3. Measurement and control</text>
+<rect x="420" y="780" width="240" height="300" class="b"/>
+<text x="540.0" y="935.0" class="n" text-anchor="middle"></text>
+<text x="540" y="804" class="n" text-anchor="middle">ESP32 DevKit V1</text>
+<text x="428" y="834" class="p" text-anchor="start">GPIO32</text>
+<polyline class="w" points="420,830 385,830"/>
+<rect x="328.0" y="819" width="57.0" height="22" rx="4" class="net"/>
+<text x="356.5" y="835" class="nt" text-anchor="middle">V_INV</text>
+<text x="428" y="879" class="p" text-anchor="start">GPIO33 (via divider)</text>
+<polyline class="w" points="420,875 385,875"/>
+<rect x="328.0" y="864" width="57.0" height="22" rx="4" class="net"/>
+<text x="356.5" y="880" class="nt" text-anchor="middle">I_INV</text>
+<text x="428" y="924" class="p" text-anchor="start">GPIO34</text>
+<polyline class="w" points="420,920 385,920"/>
+<rect x="319.8" y="909" width="65.19999999999999" height="22" rx="4" class="net"/>
+<text x="352.4" y="925" class="nt" text-anchor="middle">V_GRID</text>
+<text x="428" y="969" class="p" text-anchor="start">GPIO35 (via divider)</text>
+<polyline class="w" points="420,965 385,965"/>
+<rect x="319.8" y="954" width="65.19999999999999" height="22" rx="4" class="net"/>
+<text x="352.4" y="970" class="nt" text-anchor="middle">I_GRID</text>
+<text x="428" y="1034" class="p" text-anchor="start">VIN</text>
+<polyline class="w" points="420,1030 385,1030"/>
+<rect x="344.4" y="1019" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="364.7" y="1035" class="nt" text-anchor="middle">+5V</text>
+<polyline class="w" points="540,1080 540,1090"/>
+<polyline class="w" points="528,1090 552,1090"/>
+<polyline class="w" points="532,1095 548,1095"/>
+<polyline class="w" points="536,1100 544,1100"/>
+<text x="652" y="834" class="p" text-anchor="end">GPIO25</text>
+<polyline class="w" points="660,830 695,830"/>
+<rect x="695" y="819" width="57.0" height="22" rx="4" class="net"/>
+<text x="723.5" y="835" class="nt" text-anchor="middle">RELAY</text>
+<text x="652" y="879" class="p" text-anchor="end">GPIO18 SDA</text>
+<polyline class="w" points="660,875 695,875"/>
+<rect x="695" y="864" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="715.3" y="880" class="nt" text-anchor="middle">I2C</text>
+<text x="652" y="924" class="p" text-anchor="end">GPIO15 SCL</text>
+<polyline class="w" points="660,920 695,920"/>
+<rect x="695" y="909" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="715.3" y="925" class="nt" text-anchor="middle">I2C</text>
+<text x="652" y="969" class="p" text-anchor="end">GPIO13</text>
+<polyline class="w" points="660,965 695,965"/>
+<rect x="695" y="954" width="48.8" height="22" rx="4" class="net"/>
+<text x="719.4" y="970" class="nt" text-anchor="middle">MODE</text>
+<text x="652" y="1014" class="p" text-anchor="end">GPIO19</text>
+<polyline class="w" points="660,1010 695,1010"/>
+<rect x="695" y="999" width="48.8" height="22" rx="4" class="net"/>
+<text x="719.4" y="1015" class="nt" text-anchor="middle">PAGE</text>
+<text x="60" y="800" class="n" text-anchor="start">ACS712 output divider (x2)</text>
+<text x="60" y="834" class="p" text-anchor="start">ACS712</text>
+<text x="60" y="850" class="p" text-anchor="start">OUT</text>
+<polyline class="w" points="108,840 130,840"/>
+<rect x="130" y="832" width="46" height="16" class="o"/>
+<text x="153" y="824" class="p" text-anchor="middle">10k</text>
+<polyline class="w" points="176,840 240,840"/>
+<circle cx="205" cy="840" r="4" fill="#1b3a2d"/>
+<text x="246" y="844" class="p" text-anchor="start">to ADC pin</text>
+<polyline class="w" points="205,840 205,865"/>
+<rect x="197" y="865" width="16" height="46" class="o"/>
+<text x="220" y="892" class="p" text-anchor="start">15k</text>
+<polyline class="w" points="205,911 205,921"/>
+<polyline class="w" points="193,921 217,921"/>
+<polyline class="w" points="197,926 213,926"/>
+<polyline class="w" points="201,931 209,931"/>
+<text x="60" y="970" class="s" text-anchor="start">x0.6 keeps the 5 V sensor</text>
+<text x="60" y="987" class="s" text-anchor="start">inside the 3.3 V ADC range.</text>
+<rect x="900" y="800" width="170" height="70" class="b"/>
+<text x="985.0" y="831.0" class="n" text-anchor="middle">SSD1306 OLED</text>
+<text x="985.0" y="850.0" class="s" text-anchor="middle">0.96 in, I2C 0x3C</text>
+<polyline class="w" points="900,835 870,835"/>
+<rect x="829.4" y="824" width="40.599999999999994" height="22" rx="4" class="net"/>
+<text x="849.6999999999999" y="840" class="nt" text-anchor="middle">I2C</text>
+<rect x="821.2" y="914" width="48.8" height="22" rx="4" class="net"/>
+<text x="845.6" y="930" class="nt" text-anchor="middle">MODE</text>
+<polyline class="w" points="870,925 905,925"/>
+<circle cx="909" cy="925" r="4" class="o"/><circle cx="945" cy="925" r="4" class="o"/>
+<polyline class="w" points="905,915 949,915"/>
+<polyline class="w" points="927,915 927,905"/>
+<polyline class="w" points="949,925 970,925"/>
+<polyline class="w" points="970,925 970,935"/>
+<polyline class="w" points="958,935 982,935"/>
+<polyline class="w" points="962,940 978,940"/>
+<polyline class="w" points="966,945 974,945"/>
+<text x="995" y="930" class="p" text-anchor="start">Auto / Grid / Inverter</text>
+<rect x="821.2" y="974" width="48.8" height="22" rx="4" class="net"/>
+<text x="845.6" y="990" class="nt" text-anchor="middle">PAGE</text>
+<polyline class="w" points="870,985 905,985"/>
+<circle cx="909" cy="985" r="4" class="o"/><circle cx="945" cy="985" r="4" class="o"/>
+<polyline class="w" points="905,975 949,975"/>
+<polyline class="w" points="927,975 927,965"/>
+<polyline class="w" points="949,985 970,985"/>
+<polyline class="w" points="970,985 970,995"/>
+<polyline class="w" points="958,995 982,995"/>
+<polyline class="w" points="962,1000 978,1000"/>
+<polyline class="w" points="966,1005 974,1005"/>
+<text x="995" y="990" class="p" text-anchor="start">next OLED page</text>
+<text x="900" y="1050" class="s" text-anchor="start">Buttons use internal pull-ups.</text>
+<text x="1150" y="800" class="n" text-anchor="start">Relay logic</text>
+<text x="1150" y="824" class="s" text-anchor="start">Coil released: NC closed, load on inverter</text>
+<text x="1150" y="844" class="s" text-anchor="start">Coil energised: NO closed, load on grid</text>
+<text x="1150" y="864" class="s" text-anchor="start">So an unpowered ESP32 leaves the load</text>
+<text x="1150" y="884" class="s" text-anchor="start">on the inverter.</text>
+<text x="1150" y="926" class="n" text-anchor="start">Not shown</text>
+<text x="1150" y="950" class="s" text-anchor="start">EGS002 gate resistors, bootstrap and</text>
+<text x="1150" y="970" class="s" text-anchor="start">feedback network; decoupling capacitors;</text>
+<text x="1150" y="990" class="s" text-anchor="start">fuses. Each sensor also takes supply and GND.</text>
+<text x="1150" y="1030" class="warn" text-anchor="start">Mains voltage is lethal. Reference only.</text></svg>
