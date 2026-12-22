@@ -1226,7 +1226,7 @@ footer{font-size:11px;color:#64748b;margin-top:18px;text-align:center}
  </div>
 </div>
 
-<footer>EEE 299 &middot; Section 2 &middot; Group 3 &middot; North South University</footer>
+<footer>EEE 299 &middot; Section 2 &middot; North South University</footer>
 </div>
 
 <script>
