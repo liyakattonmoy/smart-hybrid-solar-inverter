@@ -2,7 +2,7 @@
 
 An ESP32-monitored solar inverter that keeps a load running when the grid fails. A small solar panel charges a 12 V battery, an EGS002-driven H-bridge turns that into 50 Hz AC, and an ESP32 decides whether the load runs from the grid or the inverter. You can watch and control all of it from a phone.
 
-Designed, built and programmed by Liyakat Tonmoy for the EEE 299 group project at North South University, Dhaka, Fall 2026.
+This is my EEE 299 project at North South University, Dhaka, Fall 2026. I designed, built and programmed it myself.
 
 ![Breadboard prototype](images/prototype.jpg)
 
