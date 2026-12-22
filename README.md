@@ -85,6 +85,34 @@ The ESP32 serves the app itself, with five tabs: Overview, Solar, Scope, Billing
 
 These screenshots use simulated data.
 
+### 6. The phone oscilloscope
+
+The Scope tab turns a phone into a simple oscilloscope for the grid or inverter voltage. I wrote both halves: the ESP32 code that samples the wave, and the page that draws it. There is no app to install.
+
+![Animation of the ESP32 sampling a wave and the phone drawing it](images/scope-sampling.svg)
+
+**What sampling means.** The voltage changes smoothly, but a microcontroller can only measure it at separate moments. Each measurement is a sample. The ESP32's converter (ADC) turns it into a number from 0 to 4095. Take samples quickly and at an even spacing, join the dots, and you get the wave back.
+
+**How fast.** To follow a wave at all, you must sample at more than twice its frequency (the Nyquist rule). For 50 Hz that means more than 100 samples a second. This scope takes 5,000 a second, or 100 points per cycle, so the shape is clear as well as the frequency.
+
+| Setting | Value |
+|---|---|
+| Sample rate | 5,000 samples per second, one every 200 µs |
+| Each capture | 400 samples = 80 ms = 4 cycles at 50 Hz |
+| Noise reduction | Each sample is the average of 4 ADC readings |
+| Refresh | A new capture about every 250 ms |
+
+**From samples to screen**
+
+1. The phone asks the ESP32 for a waveform.
+2. The ESP32 takes 400 samples, using its microsecond clock to keep the spacing even.
+3. It sends them over Wi-Fi with the time the capture really took, so the phone shows the measured sample rate.
+4. The phone removes the DC offset and scales the numbers to volts. An optional filter (median of 3, then a 5-point average) cleans up spikes.
+5. It starts drawing where the wave rises through zero. This is the trigger, and it keeps the picture still instead of sliding sideways.
+6. It works out the frequency from the time between those crossings, and the RMS voltage over whole cycles.
+
+**What it can't show.** The view is live, but it is a series of short captures, not a continuous recording. At 5,000 samples a second it can only show detail below 2,500 Hz, so the 23.4 kHz chopping is too fast for it. That needs a bench oscilloscope.
+
 ## ESP32 pins
 
 | GPIO | Connected to |
